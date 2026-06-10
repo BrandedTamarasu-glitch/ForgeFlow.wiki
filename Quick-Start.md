@@ -1,5 +1,7 @@
 # Quick Start
 
+For common outcomes such as install/update, refresh, failure investigation, review prep, ship, and release prep, use [User Paths](User-Paths). This page keeps the first-run setup steps compact.
+
 ## Clone
 
 ```bash
@@ -17,6 +19,15 @@ From Claude Code, run:
 
 This syncs Claude agents, commands, hooks, templates, project rules, patterns, and runtime helpers into `~/.claude/`.
 The updater is script-backed and pins downloads to the fetched commit SHA so the installed version file describes the files that were actually installed.
+
+After installing or updating, restart Claude Code, then verify:
+
+```text
+/forgeflow-version
+/forgeflow-health
+```
+
+For an existing local install, see [Migration Guide](Migration-Guide).
 
 Runtime helpers are installed at:
 
@@ -75,6 +86,19 @@ Or run the full workflow:
 
 ## Codex
 
+For first-time local installation, use the template installer, then run the first-run guide. For deeper Codex setup detail, see [Codex First Run](Codex-First-Run):
+
+```bash
+node scripts/forgeflow/install-template.js --target codex --dry-run --json
+node scripts/forgeflow/install-template.js --target codex
+```
+
+Restart Codex after installing so agents and skills are discovered, then run:
+
+```bash
+scripts/forgeflow/render-first-run-guide.js --runtime codex
+```
+
 Use the repo skills:
 
 ```text
@@ -84,6 +108,8 @@ $forge-review review the current changes
 $ship prepare the branch
 ```
 
+Use `$forge-review` instead of `/review`; `/review` is a Codex built-in.
+
 ## Useful Helpers
 
 ```bash
@@ -91,11 +117,13 @@ scripts/forgeflow/explain-review-route.js --json
 scripts/forgeflow/summarize-calibration.js --json
 scripts/forgeflow/record-review-outcome.js --summary .forgeflow/<project>/review-outcomes.jsonl --json
 scripts/forgeflow/build-context-pack.js --json
+scripts/forgeflow/build-project-intelligence.js --json
 scripts/forgeflow/build-memory-context.js --json
 scripts/forgeflow/build-scope-manifest.js --json
 scripts/forgeflow/summarize-context-telemetry.js --root .forgeflow --json
 scripts/forgeflow/check-context-budget.js --root .forgeflow --warn-only --json
 scripts/forgeflow/advise-context.js --root .forgeflow --record --json
+scripts/forgeflow/render-release-readiness.js --plan-only --json
 ```
 
 If you installed through `/update-forgeflow` and do not have a local checkout, replace `scripts/forgeflow/` with:
