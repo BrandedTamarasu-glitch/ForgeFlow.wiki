@@ -10,7 +10,54 @@ Discuss -> Research -> Plan -> Consult -> Implement -> Review -> Ship
 
 ## Start Here
 
+- [Hosted Docs Entry](../index.html)
 - [Why Forgeflow](Why-Forgeflow)
+- [Forgeflow 4.3.70 Patch Notes](../changelogs/v4.3.70.html)
+- [Forgeflow 4.3.69 Patch Notes](../changelogs/v4.3.69.html)
+- [Forgeflow 4.3.67 Patch Notes](../changelogs/v4.3.67.html)
+- [Forgeflow 4.3.66 Patch Notes](../changelogs/v4.3.66.html)
+- [Forgeflow 4.3.65 Patch Notes](../changelogs/v4.3.65.html)
+- [Forgeflow 4.3.64 Patch Notes](../changelogs/v4.3.64.html)
+- [Forgeflow 4.3.52 Patch Notes](../changelogs/v4.3.52.html)
+- [Forgeflow 4.3.51 Patch Notes](../changelogs/v4.3.51.html)
+- [Forgeflow 4.3.50 Patch Notes](../changelogs/v4.3.50.html)
+- [Forgeflow 4.3.49 Patch Notes](../changelogs/v4.3.49.html)
+- [Forgeflow 4.3.48 Patch Notes](../changelogs/v4.3.48.html)
+- [Forgeflow 4.3.47 Patch Notes](../changelogs/v4.3.47.html)
+- [Forgeflow 4.3.46 Patch Notes](../changelogs/v4.3.46.html)
+- [Forgeflow 4.3.45 Patch Notes](../changelogs/v4.3.45.html)
+- [Forgeflow 4.3.44 Patch Notes](../changelogs/v4.3.44.html)
+- [Forgeflow 4.3.43 Patch Notes](../changelogs/v4.3.43.html)
+- [Forgeflow 4.3.42 Patch Notes](../changelogs/v4.3.42.html)
+- [Forgeflow 4.3.39 Patch Notes](../changelogs/v4.3.39.html)
+- [Forgeflow 4.3.38 Patch Notes](../changelogs/v4.3.38.html)
+- [Forgeflow 4.3.37 Patch Notes](../changelogs/v4.3.37.html)
+- [Forgeflow 4.3.36 Patch Notes](../changelogs/v4.3.36.html)
+- [Forgeflow 4.3.35 Patch Notes](../changelogs/v4.3.35.html)
+- [Forgeflow 4.3.30 Patch Notes](../changelogs/v4.3.30.html)
+- [Forgeflow 4.3.29 Patch Notes](../changelogs/v4.3.29.html)
+- [Forgeflow 4.3.28 Patch Notes](../changelogs/v4.3.28.html)
+- [Forgeflow 4.3.27 Patch Notes](../changelogs/v4.3.27.html)
+- [Forgeflow 4.3.26 Patch Notes](../changelogs/v4.3.26.html)
+- [Forgeflow 4.3.25 Patch Notes](../changelogs/v4.3.25.html)
+- [Forgeflow 4.3.24 Patch Notes](../changelogs/v4.3.24.html)
+- [Forgeflow 4.3.23 Patch Notes](../changelogs/v4.3.23.html)
+- [Forgeflow 4.3.19 Patch Notes](../changelogs/v4.3.19.html)
+- [Forgeflow 4.3.18 Patch Notes](../changelogs/v4.3.18.html)
+- [Forgeflow 4.3.14 Patch Notes](../changelogs/v4.3.14.html)
+- [Forgeflow 4.3.13 Patch Notes](../changelogs/v4.3.13.html)
+- [Forgeflow 4.3.12 Patch Notes](../changelogs/v4.3.12.html)
+- [Forgeflow 4.3.11 Patch Notes](../changelogs/v4.3.11.html)
+- [Forgeflow 4.3.10 Patch Notes](../changelogs/v4.3.10.html)
+- [Forgeflow 4.3.9 Patch Notes](../changelogs/v4.3.9.html)
+- [Forgeflow 4.3.8 Patch Notes](../changelogs/v4.3.8.html)
+- [Forgeflow 4.3.7 Patch Notes](../changelogs/v4.3.7.html)
+- [Forgeflow 4.3.6 Patch Notes](../changelogs/v4.3.6.html)
+- [Forgeflow 4.3.5 Patch Notes](../changelogs/v4.3.5.html)
+- [Forgeflow 4.3.4 Patch Notes](../changelogs/v4.3.4.html)
+- [Forgeflow 4.3.3 Patch Notes](../changelogs/v4.3.3.html)
+- [Forgeflow 4.3.2 Patch Notes](../changelogs/v4.3.2.html)
+- [Forgeflow 4.3.1 Patch Notes](../changelogs/v4.3.1.html)
 - [Forgeflow 4.3 Release Brief](Forgeflow-4.3-Release-Brief.md)
 - [Project Learnings](Project-Learnings)
 - [User Profile Guidance](User-Profile-Guidance)
@@ -65,7 +112,7 @@ Forgeflow is broader than review. The current wiki documents these capability ar
 - **Context and token efficiency:** context packs, memory summaries, scope manifests, topology, budget checks, context advisor, focused review waves, command-output compaction, failure digests, noisy-command advice, and context telemetry.
 - **Project intelligence:** code maps, trends, health timeline, project operating model, project decision briefs, architecture docs, invocation hints, ownership map, dogfood report, dogfood refresh plan, and latest-insights injection.
 - **Learning loops:** project learnings, pattern learning rollups, user operating profile, project experience profile, profile review/compliance, learning status, learning action routing, outcome capture, agent feedback, next-work ranking, and workflow-ending capture.
-- **Review automation safety:** review evidence schema checks, review-auto classification, deterministic sandbox proposals, explicit apply flow with rollback on failed validation, review-auto status, output contracts, and command-argument safety.
+- **Review automation safety:** review evidence schema checks, review-auto classification, deterministic sandbox proposals, explicit apply flow with rollback on failed validation, review-auto status, output contracts, lean handoff budget warnings, lean delivery metrics, and command-argument safety.
 - **Adoption and pilots:** first-run guide, first-run simulator, first-run results and rollups, first useful win, first task report, adoption loop, pilot scripts, adoption pack, evaluation summaries, and public-safe sharing guidance.
 - **Dashboards:** local metrics dashboard, Project Readiness panel backed by `GET /api/readiness`, and agent-chat dashboard for live workflow visibility.
 - **Team and CI surfaces:** team-state sync guidance, CI wrapper reference docs, sync-upstream for Forgeflow meta-work, and privacy boundaries for local, private-team, and public sharing.
