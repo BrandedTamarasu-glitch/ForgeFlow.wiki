@@ -90,6 +90,7 @@ Discuss -> Research -> Plan -> Consult -> Implement -> Review -> Ship
 - [Dashboard](Dashboard)
 - [Agent Roles](Agent-Roles)
 - [Workflow Commands](Workflow-Commands)
+- [Research Divergence](Research-Divergence)
 - [Implementation Notes](Implementation-Notes)
 - [Review Routing](Review-Routing)
 - [Context Intelligence](Context-Intelligence)
@@ -109,6 +110,7 @@ Forgeflow is broader than review. The current wiki documents these capability ar
 
 - **Install, update, repair, and release:** `/update-forgeflow`, `/forgeflow-version`, `/forgeflow-health`, `/forgeflow-repair`, `/forgeflow-update-verify`, release readiness, release verification, release consumption, runtime drift, source smoke, and support bundles.
 - **Lifecycle work:** `/discuss`, `/research`, `/plan`, `/consult`, `/implement`, `/review`, `/review-auto`, `/audit`, `/ship`, and `/handoff`.
+- **Research routing:** focused `/research` tasks automatically select normal or divergent research, with `--no-diverge` and `--diverge` overrides.
 - **Direct agent work:** `/quick` for one-off agent dispatch, `/create-agent` for local custom Claude agents, `/debate` for false-positive stress tests, `/fleet` for isolated parallel worktree shards, and `/ui-iterate` for measured UI/theme iteration.
 - **Context and token efficiency:** context packs, memory summaries, scope manifests, topology, budget checks, context advisor, focused review waves, command-output compaction, failure digests, noisy-command advice, and context telemetry.
 - **Project intelligence:** code maps, trends, health timeline, project operating model, project decision briefs, architecture docs, invocation hints, ownership map, dogfood report, dogfood refresh plan, and latest-insights injection.

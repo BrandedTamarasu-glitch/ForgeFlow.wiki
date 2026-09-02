@@ -13,7 +13,9 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | Command | Purpose |
 |---|---|
 | `/discuss` | Frame the problem, user needs, constraints, and open questions. |
-| `/research` | Evaluate options, prior art, codebase patterns, and risks. |
+| `/research` | Evaluate options, prior art, codebase patterns, and risks. Focused tasks automatically route to normal or divergent research; use `--no-diverge` or `--diverge` to override. |
+| `/forgeflow-research-divergence-eval` | Preview the built-in eight-task comparison or summarize supplied baseline-versus-divergent evidence. |
+| `/forgeflow-research-divergence-advice` | Recommend normal or divergent research without starting either route. |
 | `/plan` | Produce a phased implementation plan with validation criteria. |
 | `/consult` | Produce an implementation brief across architecture, security, UX, and coordination. |
 | `/implement` | Execute the current brief with coordinated agents and maintain `.forgeflow/<project>/implementation-notes.md`. |
@@ -143,7 +145,9 @@ Codex users can invoke skills directly:
 
 ```text
 $discuss
-$research
+$research automatically routes focused tasks; use --no-diverge or --diverge to override
+$forgeflow-research-divergence-advice recommend a research route, without automatic execution
+$forgeflow-research-divergence-eval preview the eight-task comparison pack
 $plan
 $consult
 $implement
