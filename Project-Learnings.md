@@ -1,5 +1,7 @@
 # Project Learnings
 
+The lifecycle names below use Claude Code slash commands. Codex uses the corresponding core skills and [runtime helpers](Workflow-Commands#choose-your-host); advanced `/forgeflow-*` commands are not automatically Codex skills.
+
 Forgeflow project learnings are durable local guidance about how work tends to go in one repository.
 
 They answer a different question than pilot evidence:
@@ -36,6 +38,8 @@ Atlas can also record structured candidates in:
 Use `scripts/forgeflow/record-project-learning.js` for explicit categories: `recurring-pitfall`, `stable-decision`, `risk-area`, `validation-pattern`, `hot-file`, `repeated-follow-up`, and `recommended-approach`.
 
 Structured candidates may also include `confidence` (`low`, `medium`, or `high`), `evidence_count`, compact `application_guidance`, `status` (`active`, `stale`, or `superseded`), and `superseded_by` replacement guidance. The rollup keeps support weight visible in active agent-facing insight bullets, uses active candidates' `evidence_count` when ranking risk areas and hot files, omits inactive candidates from guidance, shows a compact inactive-candidate source summary, and writes `Generated at` freshness metadata.
+
+For an explicit disagreement, project-learning candidates may use a paired `conflict_key` and `conflict_value`. Forgeflow withholds every active candidate in a key with two or more distinct values, then reports aggregate counts only. It never infers conflicts from prose; correct or clarify the records before relying on that guidance.
 
 Use `scripts/forgeflow/record-agent-feedback.js` when a reviewer, implementer, or planner gave guidance that was useful, unclear, ignored, or incorrect. The helper writes local feedback to `.forgeflow/<project-name>/agent-feedback.jsonl`. Add `--promote` only after the feedback has medium or high confidence and `--evidence-count 2` or higher; promotion appends a structured project-learning candidate with a proof-boundary reminder.
 

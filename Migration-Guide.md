@@ -39,7 +39,7 @@ If `/forgeflow-version` is unavailable, run from a repo checkout:
 scripts/forgeflow/forgeflow-version.js --offline
 ```
 
-Optional backup:
+Optional backup (the archive may contain private configuration or custom prompts; keep it local):
 
 ```bash
 tar -czf ~/forgeflow-claude-backup.tgz \
@@ -49,7 +49,7 @@ tar -czf ~/forgeflow-claude-backup.tgz \
   ~/.claude/templates \
   ~/.claude/project-rules \
   ~/.claude/forgeflow-patterns \
-  ~/.claude/forgeflow-version 2>/dev/null
+  ~/.claude/forgeflow-version
 ```
 
 ## Standard Migration
@@ -119,7 +119,7 @@ Statusline:
 ```json
 "statusLine": {
   "type": "command",
-  "command": "node \"/home/corye/.claude/hooks/forgeflow-statusline.js\""
+  "command": "node \"$HOME/.claude/hooks/forgeflow-statusline.js\""
 }
 ```
 
@@ -128,21 +128,21 @@ PostToolUse hooks:
 ```json
 {
   "type": "command",
-  "command": "node \"/home/corye/.claude/hooks/forgeflow-context-monitor.js\""
+  "command": "node \"$HOME/.claude/hooks/forgeflow-context-monitor.js\""
 }
 ```
 
 ```json
 {
   "type": "command",
-  "command": "node \"/home/corye/.claude/hooks/forgeflow-gate.js\""
+  "command": "node \"$HOME/.claude/hooks/forgeflow-gate.js\""
 }
 ```
 
 ```json
 {
   "type": "command",
-  "command": "node \"/home/corye/.claude/hooks/forgeflow-telemetry.js\""
+  "command": "node \"$HOME/.claude/hooks/forgeflow-telemetry.js\""
 }
 ```
 
@@ -159,7 +159,7 @@ After settings changes, restart Claude Code and rerun:
 To use Forgeflow context monitoring, set `statusLine.command` to:
 
 ```text
-node "/home/corye/.claude/hooks/forgeflow-statusline.js"
+node "$HOME/.claude/hooks/forgeflow-statusline.js"
 ```
 
 Keep the old GSD hook file if you want a manual rollback reference. It is not a Forgeflow-managed file.

@@ -1,5 +1,12 @@
 # Release Gate
 
+## Deterministic validation
+
+Run `npm ci --ignore-scripts` followed by `npm test` from a checkout. The runner discovers all helper tests, service tests, the Pi extension suite, and the strict bridge typecheck; it runs sequentially and exits nonzero on any failure. Use `npm run test:helpers` or `npm run test:services` for a focused pass. CI uses Node 24 LTS and runs this gate on every PR (including forks), pushes to main, and manual workflow runs, without model credentials or repository write permissions. The existing release checks below remain required for release-specific evidence.
+
+Model review checks out the exact PR head commit. Forks run deterministic checks but skip the optional model review because repository secrets are unavailable. Automated fixes additionally require the repository variable `FORGEFLOW_ENABLE_AUTOFIX=true` and the explicit `review-and-fix` budget setting; the workflow prepares a same-repository branch at the reviewed commit and ordinary pushes reject a moved branch. A nonzero model process exit always fails the wrapper, even if output includes an approval.
+
+
 Use this before tagging or publishing Forgeflow. It combines repo release checks with a public-safe evaluation summary example so release notes have verifiable evidence without exposing project internals.
 
 ## Local Checks
@@ -12,6 +19,7 @@ node scripts/forgeflow/test-command-wrapper-smoke.js
 node scripts/forgeflow/test-command-wrapper-contract.js
 node scripts/forgeflow/test-command-argument-safety.js
 node scripts/forgeflow/test-command-args.js
+node scripts/forgeflow/test-command-interface-evidence.js
 node scripts/forgeflow/test-capture-command-output.js
 node scripts/forgeflow/test-doc-links.js
 node scripts/forgeflow/test-doc-drift-report.js
@@ -31,6 +39,7 @@ node scripts/forgeflow/test-guidance-contract.js
 node scripts/forgeflow/test-failure-digest.js
 node scripts/forgeflow/test-check-agent-drift.js
 node scripts/forgeflow/test-render-forgeflow-report.js
+node scripts/forgeflow/test-render-forgeflow-skills.js
 node scripts/forgeflow/test-render-release-notes.js
 node scripts/forgeflow/test-render-post-release-install-verify.js
 node scripts/forgeflow/test-render-release-readiness.js
@@ -72,6 +81,7 @@ node scripts/forgeflow/test-record-pilot-evidence.js
 node scripts/forgeflow/test-record-agent-feedback.js
 node scripts/forgeflow/test-rollup-agent-feedback.js
 node scripts/forgeflow/test-record-project-learning.js
+node scripts/forgeflow/test-correct-project-learning.js
 node scripts/forgeflow/test-record-next-work-outcome.js
 node scripts/forgeflow/test-show-learning-status.js
 node scripts/forgeflow/test-user-profile.js
@@ -88,12 +98,47 @@ node scripts/forgeflow/test-render-review-auto-evidence.js
 node scripts/forgeflow/test-run-review-autofix-sandbox.js
 node scripts/forgeflow/test-show-review-autofix-status.js
 node scripts/forgeflow/test-learning-signal-policy.js
+node scripts/forgeflow/test-lean-config.js
+node scripts/forgeflow/test-lean-rule-builder.js
+node scripts/forgeflow/test-lean-activation-hook.js
 node scripts/forgeflow/test-rollup-pattern-learnings.js
 node scripts/forgeflow/test-render-pattern-review.js
+node scripts/forgeflow/test-render-lean-behavior-eval.js
+node scripts/forgeflow/test-render-lean-session.js
+node scripts/forgeflow/test-render-lean-portability-pack.js
+node scripts/forgeflow/test-render-lean-eval-pack.js
+node scripts/forgeflow/test-render-lean-adapter-contract.js
+node scripts/forgeflow/test-render-lean-adapter-drift.js
+node scripts/forgeflow/test-render-lean-adapter-smoke.js
+node scripts/forgeflow/test-render-lean-benchmark-results.js
+node scripts/forgeflow/test-render-lean-benchmark-runner.js
+node scripts/forgeflow/test-render-lean-host-cli-probes.js
+node scripts/forgeflow/test-render-lean-hook-contract.js
+node scripts/forgeflow/test-render-lean-correctness.js
+node scripts/forgeflow/test-render-lean-host-adapters.js
+node scripts/forgeflow/test-render-lean-host-command-parity.js
+node scripts/forgeflow/test-render-lean-host-packages.js
+node scripts/forgeflow/test-render-lean-openclaw-skill.js
+node scripts/forgeflow/test-render-lean-prime.js
+node scripts/forgeflow/test-render-lean-demo-report.js
+node scripts/forgeflow/test-render-lean-skills.js
+node scripts/forgeflow/test-render-command-capability-matrix.js
+node scripts/forgeflow/run-lean-pi-smoke.js
+node scripts/forgeflow/test-lean-windows-compat.js
+node scripts/forgeflow/test-lean-host-install-smoke.js
+node scripts/forgeflow/test-render-lean-robustness-eval.js
+node scripts/forgeflow/test-render-lean-rule-canary.js
 node scripts/forgeflow/test-rollup-pilot-evidence.js
 node scripts/forgeflow/test-rollup-project-learnings.js
 node scripts/forgeflow/test-show-project-learnings.js
 node scripts/forgeflow/test-render-project-decision-brief.js
+node scripts/forgeflow/test-render-research-divergence.js
+node scripts/forgeflow/test-render-research-divergence-advice.js
+node scripts/forgeflow/test-research-routing-contract.js
+node scripts/forgeflow/test-render-research-divergence-eval.js
+node scripts/forgeflow/test-render-research-divergence-eval-results.js
+node scripts/forgeflow/test-render-research-divergence-study.js
+node scripts/forgeflow/test-run-research-divergence-study.js
 node scripts/forgeflow/test-show-project-trends.js
 node scripts/forgeflow/test-show-project-health-timeline.js
 node scripts/forgeflow/test-build-project-intelligence.js
@@ -132,6 +177,15 @@ For a grouped, non-mutating readiness view that also runs the release-to-install
 ```text
 /forgeflow-release-readiness
 ```
+
+The readiness view also reports advisory evidence warnings for:
+
+- normalized model-backed benchmark evidence
+- manually verified host CLI probe evidence
+- latest failure-digest aftercare
+- RTK command-policy alignment
+
+These warnings do not tag, push, publish, call GitHub, or replace the explicit release checklist. Clear them before release notes or public summaries claim performance improvements, host portability, host verification, or current failure-triage proof.
 
 ## Public Summary Example
 

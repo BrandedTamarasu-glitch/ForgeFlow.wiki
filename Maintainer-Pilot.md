@@ -1,5 +1,7 @@
 # Maintainer Pilot
 
+Shell examples run from the target project root. For `scripts/forgeflow/` commands, use the helper path from your ForgeFlow checkout, or replace that prefix with `"${CODEX_HOME:-$HOME/.codex}/forgeflow/scripts/forgeflow/"` for Codex and `"$HOME/.claude/forgeflow/scripts/forgeflow/"` for Claude Code. Run JavaScript helpers with `node` and shell helpers with `bash`. Replace `<project>` with the actual project folder name before running a placeholder example.
+
 Use this for the first small-team trial of Forgeflow on a real branch. The maintainer stays in control of what is installed, what is shared, and whether the workflow is ready for a broader team rollout.
 
 ## Pilot Scope
@@ -91,15 +93,15 @@ From Codex:
 $forge-review review the current changes
 ```
 
-Record the review outcome after human triage:
+First record a real outcome using the JSON example and `--input`/`--out` command in [Branch Trial](Branch-Trial). Then summarize the existing records (this command does not append an outcome):
 
 ```bash
-scripts/forgeflow/record-review-outcome.js --summary .forgeflow/$(basename "$PWD")/review-outcomes.jsonl --json
+scripts/forgeflow/record-review-outcome.js --summary ".forgeflow/$(basename "$PWD")/review-outcomes.jsonl" --json
 ```
 
 Use optional `outcome.learning_signals` only for signals that are not already derivable from the review counts, such as `stale_guidance` or `manual_promotion_candidate`.
 
-Create the local pilot evidence note:
+Create the local pilot evidence note, replacing example status values with what you actually observed:
 
 ```bash
 scripts/forgeflow/record-pilot-evidence.js --runtime codex --health-result pass --json
@@ -109,10 +111,10 @@ If context telemetry is available, generate a public-safe summary:
 
 ```bash
 scripts/forgeflow/render-evaluation-report.js \
-  --outcomes .forgeflow/$(basename "$PWD")/review-outcomes.jsonl \
+  --outcomes ".forgeflow/$(basename "$PWD")/review-outcomes.jsonl" \
   --context-root .forgeflow \
   --public \
-  --out .forgeflow/$(basename "$PWD")/evaluation-summary.md
+  --out ".forgeflow/$(basename "$PWD")/evaluation-summary.md"
 ```
 
 ## What To Judge

@@ -1,26 +1,32 @@
 # Research Divergence
 
-Forgeflow automatically routes focused research tasks to normal research or divergent research. The automatic decision is deterministic, local, and visible before work begins.
+Forgeflow automatically routes focused research tasks to normal research or divergent research. The automatic decision is deterministic, local, and always visible before work begins.
 
 ## Using it
 
 ```text
 /research choose a service boundary under uncertain growth
 /research --no-diverge investigate a verified root cause
-/research --diverge compare consequential architecture approaches
+/research --diverge compare several consequential architecture approaches
 /forgeflow-research-divergence-advice <task>
 ```
 
-Focused `/research <task>` selects the route from the task text. `--no-diverge` forces normal research and `--diverge` forces divergent research. An unfocused `/research` invocation remains normal because there is no task text to classify. The advice command previews the route without starting research.
+- A focused `/research <task>` uses automatic routing.
+- `--no-diverge` forces normal research.
+- `--diverge` forces the isolated divergent route.
+- `/forgeflow-research-divergence-advice <task>` previews the recommendation without invoking research.
+- An unfocused `/research` invocation uses normal research because there is no task text to classify.
+
+In Codex, use `$research` with the same routing flags and `$forgeflow-research-divergence-advice <task>` to preview a recommendation. Neither host requires divergence for every research task.
 
 ## What divergence changes
 
-Divergent research produces isolated alternatives through fixed frames, then uses a separate critic and an independent codebase-evidence lane to converge. It is useful when a decision has meaningful tradeoffs, several plausible approaches, uncertain requirements, or a risk of premature convergence.
+Divergent research generates isolated alternatives through fixed frames, then uses a separate critic and independent codebase evidence lane to converge on a recommendation. The route is read-only: it does not initialize Forgeflow state, add project memory, emit telemetry, or save raw divergent outputs.
 
-Normal research remains the right route for narrow factual questions, confirmed defects, established conventions, and tasks where a focused answer matters more than comparing alternatives.
-
-Routing is read-only. It does not write project files, invoke the network, or make the decision irreversible. Every automatic recommendation remains overrideable.
+Normal research remains the route for canonical answers, verified root causes, mechanical changes, and low-stakes reversible choices.
 
 ## Evidence and boundaries
 
-The policy was evaluated with paired normal-versus-divergent research tasks, holdout cases, routing controls, and blinded human scoring. The benchmark supports automatic routing as a convenience, not as a replacement for judgment. Use the overrides whenever the task context calls for a different route.
+The routing policy was evaluated with paired normal-versus-divergent research tasks, holdout tasks, routing controls, and blinded human scoring. The evaluation supports automatic routing as an overrideable convenience, not an irreversible product decision.
+
+Automatic routing reports the chosen route and its rationale. It does not prevent either override, infer permissions, write user settings, or make claims about a task beyond the supplied text. Treat the displayed latency and token figures as observed benchmark tradeoffs, not a guarantee for every project or provider.

@@ -47,7 +47,7 @@ Common fix categories:
 For Codex installs, capture:
 
 - `install-template.js --target codex --dry-run --json` result
-- whether files landed under `~/.codex/agents/` and `~/.codex/skills/`
+- whether files landed under `${CODEX_HOME:-$HOME/.codex}/agents/` and `${CODEX_HOME:-$HOME/.codex}/skills/`
 - whether Codex was restarted after install
 - whether `$consult`, `$implement`, or `$forge-review` appeared or worked
 - whether `/review` confusion occurred because it is a Codex built-in

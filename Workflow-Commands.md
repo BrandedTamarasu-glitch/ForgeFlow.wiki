@@ -2,13 +2,37 @@
 
 Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-based routing, start with [User Paths](User-Paths). This command reference lists what each command does after you know the path.
 
+## Choose your host
+
+Core workflows use Claude Code slash commands or Codex skills:
+
+| Work | Claude Code | Codex |
+|---|---|---|
+| Frame, research, plan | `/discuss`, `/research`, `/plan` | `$discuss`, `$research`, `$plan` |
+| Prepare and implement | `/consult`, `/implement` | `$consult`, `$implement` |
+| Review | `/review` | `$forge-review` |
+| Audit or quick task | `/audit`, `/quick` | `$audit`, `$quick` |
+| Ship | `/ship` | `$ship` |
+
+The command catalog below describes Claude Code commands. It is not a promise that every slash command has a Codex skill. For advanced operations in Codex, use the corresponding source helper or installed runtime helper; check its `--help` before supplying inputs. See [Quick Start](Quick-Start) for installation and [User Paths](User-Paths) for a short route to an outcome.
+
+Terminal examples beginning with `scripts/forgeflow/` run from the ForgeFlow source checkout. In another project, run the installed helper while keeping that project as the working directory:
+
+```bash
+# Codex runtime; for Claude Code use "$HOME/.claude/forgeflow" instead.
+FF_RUNTIME="${CODEX_HOME:-$HOME/.codex}/forgeflow"
+node "$FF_RUNTIME/scripts/forgeflow/explain-review-route.js" --json
+```
+
+Use the runtime for the host you installed. Do not copy state paths for another project or record example outcomes as real evidence.
+
 ## Lifecycle
 
 ```text
 /discuss -> /research -> /plan -> /consult -> /implement -> /review -> /ship
 ```
 
-## Common Commands
+## Claude Code command catalog
 
 | Command | Purpose |
 |---|---|
@@ -25,7 +49,7 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/agent-chat:on` | Start the agent-chat WebSocket and dashboard server on local ports 4000 and 4001 for live workflow visibility. |
 | `/agent-chat:off` | Stop agent-chat and preserve the auto-saved chat log when messages were captured. |
 | `/create-agent` | Interactively create a local custom Claude Code agent under `~/.claude/agents/custom-*.md`; managed updates do not overwrite these files. |
-| `/dashboard` | Start the optional local metrics dashboard on port 4003, including the Project Readiness panel backed by `GET /api/readiness`. |
+| `/dashboard` | Open the local workshop on port 4003: Ember, Live Activity, project health, context budget, review outcomes, and trends. Supported workflow entrypoints start or reuse it automatically when the runtime is ready; see [Dashboard](Dashboard). |
 | `/debate` | Run a structured false-positive stress test against a code sample and sealed answer key. |
 | `/fleet` | Decompose a phased spec into isolated worktree shards, run parallel Forgeflow implementers, then merge sequentially with validation. |
 | `/handoff` | Write a rolling `.claude/handoff.md` so a future session can resume with current branch, PR, validation, pending work, and next action context. |
@@ -38,6 +62,10 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-dogfood-report` | Review Phase 8-11 local evidence and context-pack signals, then recommend keep, refine, or consider narrow opt-in automation promotion; add `--write` to save local `.forgeflow/<project>/context/dogfood-report.*` files. |
 | `/forgeflow-code-map` | Generate a compact project code map with topology, sections, changed-section hints, import-gap triage, living project-map categories, Git provenance, and generated artifact paths. |
 | `/forgeflow-command-args` | Validate a small command-argument string against an explicit allowlist without executing the command. |
+| `/forgeflow-command-capability` | Render a read-only policy-aware matrix of command-wrapper, Pi, OpenCode, and skill coverage across Forgeflow commands. Required host-parity gaps fail the matrix, and optional lean host-parity candidates are ranked for review. |
+| `/forgeflow-command-interface-evidence` | Audit explicitly supplied, sanitized command-chain observations for aggregate evidence gaps and future human-review eligibility. It never collects history, reads raw output, creates wrappers, or claims savings. Add `--write-report --project-dir <path>` only to save an aggregate local report under that Forgeflow session directory. |
+| `/forgeflow-command-interface-learning` | Preview a qualifying aggregate command-interface pattern as advisory project memory. Suggestions are on by default and can be suppressed; durable memory requires the exact preview ID and `--write`. |
+| `/forgeflow-command-interface-observe` | Record one local sanitized command observation using only normalized IDs, an outcome, and compact counts. It never receives shell text or raw output and does not promote memory. |
 | `/forgeflow-command-wrapper-batch` | Rank the next small batch of command-wrapper contract cleanup candidates without editing command files. |
 | `/forgeflow-compact-output` | Compact allowlisted noisy command output while preserving exact output for unsafe command classes. |
 | `/forgeflow-context-advisor` | Show context budget, savings, topology coverage, trend deltas, and proof-preserving trim recommendations. |
@@ -58,6 +86,7 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-noisy-command` | Get advisory-only suggestions for narrower noisy command invocations. |
 | `/forgeflow-drift` | Check whether agent prompts have drifted from canonical shared intelligence references using the script-backed drift helper. |
 | `/forgeflow-health` | Audit installation, project-local state, latest project-learning quality, latest-insights readiness/freshness, and latest failure-digest freshness; can safely repair `.forgeflow/` scaffolding and budget config. Stale latest insights recommend `/forgeflow-trends --refresh`. |
+| `/forgeflow-memory-correct` | Preview an exact project-memory correction by default. Add `--write` to append a replacement learning and retirement event for one active ID, without deleting or rewriting history. It never reads or changes user-profile memory. |
 | `/forgeflow-learnings --project --check` | Refresh and print current-project learnings, run the quality gate, smoke-test context-pack injection, and report whether latest insights are ready for agent context. Cross-project mode uses the pattern-learnings rollup helper across legacy learnings and project-learning candidates. |
 | `/forgeflow-health-timeline` | Show a read-only local timeline across code-map history, context-advisor history, latest-insights readiness, learning-signal quality, comparable deltas, and project-map evolution. |
 | `/forgeflow-insight-injection` | Show which local insight blocks were included, downgraded to metadata-only, or skipped in the latest agent context packets, with optional baseline diff, per-agent signal contracts, and clearing commands. |
@@ -66,14 +95,37 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-learning-capture-nudge` | Show the exact local capture command to run after review, next-work, agent-feedback, or first-run events without inventing observed values. |
 | `/forgeflow-learning-status` | Show one compact local health view across project learnings, user profile, agent feedback, review outcomes, next-work outcomes, first-run results, and the project operating model, grouped into fix-first, watch, healthy lanes, signal-quality scores, and outcome-capture commands for missing calibration streams. |
 | `/forgeflow-lean-audit` | Run a read-only repo-wide lean audit for avoidable dependencies, one-caller abstractions, delegating wrappers, future-proofing, and lean shortcut debt. Add `--write` to save `.forgeflow/<project>/context/lean-audit.md` and `.json`. |
+| `/forgeflow-lean-adapter-contract` | Validate the lean adapter matrix, plugin hook wiring, managed helper inventory, and lean command wrappers without installing adapters or editing settings. |
+| `/forgeflow-lean-adapter-drift` | Check committed lean adapter instruction copies against canonical generated lean rules and safety invariants. |
+| `/forgeflow-lean-adapter-smoke` | Smoke-test committed lean adapter manifests and plugin wrappers without launching host applications. |
+| `/forgeflow-lean-behavior` | Evaluate an output file or inline text for lean behavior probes: calibration boundary, requested explanation preservation, one runnable check, dependency justification, stdlib/native/reuse evidence, and explicit requirement preservation. |
 | `/forgeflow-lean-benchmark` | Compare local baseline and lean-guided aggregate metrics. Use `--baseline <json> --current <json>` for explicit inputs, or default to `.forgeflow/<project>/context/lean-benchmark-baseline.json` and `lean-report.json`. Add `--write` to save `.forgeflow/<project>/context/lean-benchmark.md` and `.json`. |
+| `/forgeflow-lean-benchmark-results` | Validate aggregate benchmark result metadata, task and arm coverage, correctness gates, cost/latency metrics, session-cost caveats, evidence grade, and per-arm summaries before publishing lean performance claims. |
+| `/forgeflow-lean-benchmark-runner` | Render an opt-in benchmark runner scaffold with task arms, historical replay tasks, evidence checklist, stored-evidence summary, and explicit model-runner commands; default output never calls models or the network. `--run` executes Promptfoo only when `FORGEFLOW_BENCHMARK_ALLOW_NETWORK=1` and a local promptfoo executable is available. |
+| `/forgeflow-lean-correctness` | Run executable local correctness canaries that accept known-good snippets and reject known lazy-wrong snippets. |
 | `/forgeflow-lean-debt` | Build a local ledger from `forgeflow:` markers, lean-decision ceilings, and implementation-note upgrade triggers; flags shortcuts that do not name when to revisit them. Add `--write` to save `.forgeflow/<project>/context/lean-debt.md` and `.json`. |
 | `/forgeflow-lean-decision` | Show read-only minimum-sufficient-solution guidance for a work item, including reuse candidates, avoid-first guidance, do-not-simplify boundaries, validation minimum, known ceiling, and upgrade trigger. `/consult`, `/implement`, Codex consult/implement skills, and generated project-intelligence brief stubs carry the same compact lean section into handoffs when available. `/implement` also writes a JSON sidecar that `record-implementation-notes.js --lean-decision` can append as a ceiling tradeoff note. |
+| `/forgeflow-lean-demo-report` | Summarize local Lean Prime, host adapters, command parity, skills, and benchmark scaffold readiness for demos. Add `--write` to save `.forgeflow/<project>/context/lean-demo-report.*`. |
+| `/forgeflow-lean-eval` | Run the local deterministic lean eval pack against fixture outputs. It checks behavior-probe expectations without calling models, running generated code, installing dependencies, or using the network. |
+| `/forgeflow-lean-hook-contract` | Run the lean activation hook subprocess contract when local process spawning is available; sandbox denial is reported as an environment-blocked warning. |
+| `/forgeflow-lean-host-adapters` | Validate committed lean host adapter artifacts for plugin, extension, instruction, and skill-tier hosts. |
+| `/forgeflow-lean-host-cli-probes` | Inspect PATH for optional host CLI executables and print manual lean adapter probe commands without launching host applications. Add `--write-template` to create a local proof template or `--evidence <json>` to mark manually verified probes with timestamp, note, and optional output digest. |
+| `/forgeflow-lean-host-command-parity` | Check that pi registered lean commands have matching Forgeflow and OpenCode command files. |
+| `/forgeflow-lean-host-packages` | Render host package guidance for lean adapters. Add `--write` to save `.forgeflow/<project>/lean-packages/manifest.json` and `README.md`. |
 | `/forgeflow-lean-lab` | Compare baseline, balanced, strict, and ultra guidance across repeatable local task-pack results. Use `--task-pack <json> --results <json>` for explicit inputs; add `--write` to save `.forgeflow/<project>/context/lean-lab.md` and `.json`. Rankings require visible sample size and passing validation evidence. |
-| `/forgeflow-lean-mode` | Show or persist the project-local lean guidance profile. Use `--profile off|balanced|strict|ultra --write` to save `.forgeflow/<project>/context/lean-policy.md` and `.json`. The mode is advisory and only affects whether/how compact lean guidance is injected into context packs. |
+| `/forgeflow-lean-mode` | Show or persist the lean guidance profile. Use `--profile off|lite|balanced|strict|ultra --write` for project policy, or add `--user --write` for a user-level default. The mode is advisory and only affects whether/how compact lean guidance is injected into context packs and lean session hooks. |
+| `/forgeflow-lean-openclaw-skill` | Check or regenerate the committed OpenClaw lean skill from the canonical lean rule text. |
+| `/forgeflow-lean-pi-smoke` | Run the committed pi extension tests for lean command registration, mode changes, aliases, and before-agent prompt injection. |
+| `/forgeflow-lean-portability` | Generate or check portable lean rule copies for generic agents, Cursor, Windsurf, Cline, Copilot, Copilot CLI, Kiro, OpenCode, Gemini/Antigravity, OpenClaw-style skills, and skill-style adapters. Add `--write` to save `.forgeflow/<project>/lean-portability/`. |
+| `/forgeflow-lean-prime` | Show a single first-run checklist for lean mode, decision evidence, report evidence, telemetry quality, and context-injection eligibility, with one next command and a bootstrap command to clear blocked work-item evidence. Add `--prime-task <text>` to write the lean decision and prime plan artifacts for the current work item. |
 | `/forgeflow-lean-report` | Summarize local aggregate lean-delivery signals and dogfood readiness. Add `--write` to save `.forgeflow/<project>/context/lean-report.md` and `.json`. |
 | `/forgeflow-lean-review` | Show a separate read-only over-engineering review lane for current diff or `--diff <path>`, using only `delete`, `stdlib`, `native`, `reuse`, `yagni`, `shrink`, and `prose-bloat` tags. Findings include static project evidence, confidence, replacement guidance, estimated net lines, why-safe/why-not-safe evidence, proof steps, dependency deltas, and optional `forgeflow: lean` markers when available. Clean diffs end with `Lean already. Ship.` |
+| `/forgeflow-lean-robustness` | Run deterministic known-good versus known-lazy-wrong checks for common shortcut correctness traps. |
+| `/forgeflow-lean-rule-canary` | Check load-bearing lean rule invariants across canonical rule, session text, docs, and adapter target surfaces, including trust-boundary validation, data-loss prevention, security, accessibility, explicit requirements, calibration, and one runnable check. |
+| `/forgeflow-lean-session` | Render compact always-on lean session guidance plus `LEAN:<profile>` statusline text for hook or adapter experiments. The managed lean activation hook uses the same canonical rule text when wired by the user. |
+| `/forgeflow-lean-skills` | Check or regenerate committed `skills/forgeflow-lean*/SKILL.md` packages from the canonical lean rule text. |
 | `/forgeflow-lean-status` | Show whether lean guidance is configured, blocked, or eligible for context-pack injection, including policy, lean-decision/report readiness, latest-insights, profile, operating-model, telemetry, helper availability, and automatic consult/implement/review/ship wiring. |
+| `/forgeflow-lean-windows-smoke` | Run local compatibility checks for lean hook state paths and statusline badges with Windows-style environment variables present. |
 | Automatic lean advisory | `/review` writes `context/latest/lean-review.md` and `.json` when the helper is available, and `/ship` reports lean-readiness gaps when a lean decision lacks report or ceiling evidence. These signals are advisory and do not change review verdicts or apply fixes. |
 | `/forgeflow-pattern-review` | Review dry-run cross-project pattern promotion candidates with sample citations, redaction checklist, and manual-promotion boundary. |
 | `/forgeflow-post-release-install-verify` | Show one read-only after-update verdict across release verification, install consumability, and downstream smoke. |
@@ -91,6 +143,7 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-project-brief` | Summarize existing local project intelligence into a concise read-only decision brief with recent changes, avoid-first, validate-first, and high-care file guidance for the next work item. |
 | `/forgeflow-project-model` | Build and show the local advisory project operating model with domains, high-care files, risk zones, validation norms, operating preferences, agent guidance, review policy hints, proof boundaries, and append-only drift history. |
 | `/forgeflow-report` | Produce a script-backed status report including local metrics, false-positive thresholds, pattern freshness, context trends, project trends, import-gap status, latest-insights readiness/freshness, latest failure-digest status/freshness, and direct next-action recommendations. Add `--refresh` to update project guidance first. |
+| `/forgeflow-skills` | Check or regenerate committed core `skills/forgeflow-*/SKILL.md` packages for skill-capable hosts. |
 | `/forgeflow-review-auto-classify` | Preview `/review-auto` safe, risky, and blocker buckets from captured findings JSON without editing files. Safe means future sandbox proposal eligibility only; unknown classes remain risky and denylisted surfaces are not auto-applicable. |
 | `/forgeflow-review-auto-evidence` | Write a local review-auto classification evidence artifact from captured findings JSON, including policy version, class, proposal eligibility, sandbox-required flag, and matched rules. |
 | `/forgeflow-review-autofix-apply` | Apply one selected, validated sandbox proposal after tracked-worktree, source-match, and validation checks; failed validation rolls back the changed file and records local evidence. |
@@ -100,7 +153,7 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-repair` | Show a non-mutating guided repair plan that combines offline version status, installed runtime helper checks, health failures, repair commands, manual settings guidance, and an explicit downstream smoke follow-up. |
 | `/forgeflow-runtime-drift` | Compare source runtime helpers against installed runtime helpers and report grouped missing files, content drift, mode-only drift, syntax failures, and optional `--preview-repair` actions without repairing. Missing/content/syntax drift is actionable; mode-only drift is informational. |
 | `/forgeflow-release-check` | Run local pre-release checks for command coverage, install, update, health, version, and context helpers. |
-| `/forgeflow-release-readiness` | Run advisory local release readiness checks, verify runtime helper sources are present, managed, regular files, and inside the checkout, group blockers by readiness area, and avoid tagging, pushing, publishing, or GitHub calls. The helper also supports `--baseline <json>`, `--compare-last`, and `--save-current` for prior-run comparison. |
+| `/forgeflow-release-readiness` | Run advisory local release readiness checks, verify runtime helper sources are present, managed, regular files, and inside the checkout, group blockers by readiness area, and avoid tagging, pushing, publishing, or GitHub calls. It also reports advisory evidence warnings for benchmark proof, host probe verification, failure-digest aftercare, and RTK command-policy alignment. The helper supports `--baseline <json>`, `--compare-last`, and `--save-current` for prior-run comparison. |
 | `/forgeflow-release-follow-through` | Check post-publish release verify, update verify, and runtime-consumability follow-through without mutating release or install state. Add `--save` to persist the latest local follow-through snapshot. |
 | `/forgeflow-release-consumption` | Roll up release follow-through into a compact consumed-or-attention summary. Add `--with-smoke` to explicitly run downstream smoke, or `--save` to persist a local release-consumption snapshot. |
 | `/forgeflow-release-consumption-loop` | Show the ordered post-release update, downstream smoke, release-consumption loop, and read-only dogfood report with a downstream efficiency trial checklist and complete or attention badge without running update, repair, smoke, or snapshot writes. |
@@ -108,7 +161,7 @@ Forgeflow can be used as a full lifecycle or as targeted commands. For scenario-
 | `/forgeflow-smoke` | Run downstream readiness smoke by default; add `--mode source` for source-tree release guards or `--mode full` for both groups. |
 | `/forgeflow-support` | Write a local support bundle with version, health, smoke, plan-only release readiness with post-publish verification, code-map acceptance health, docs drift, project trends, and consolidated next actions. Treat it as local support data because it may include local paths. |
 | `/forgeflow-sync` | Sync selected shared Forgeflow state with a team-owned git remote; local agent notes stay per-user and are never synced. |
-| `/forgeflow-stale-artifact-plan` | Show minimal refresh commands for stale local guidance artifacts without refreshing or deleting them. |
+| `/forgeflow-stale-artifact-plan` | Show minimal slash-command refresh steps and build-aftercare guidance for stale local guidance artifacts without refreshing or deleting them. |
 | `/forgeflow-telemetry-quality` | Summarize whether local telemetry and outcome evidence are strong enough for calibration, including trusted sources, weakest sources, confidence, evidence ladder, and one next quality action. |
 | `/forgeflow-trends` | Show the current project's code-map trend, operating-model drift, living project-map categories, import-gap status, artifact freshness, latest-insights readiness/freshness, latest failure-digest provenance/freshness, project-learning consumption, and context-advisor status. Add `--refresh` to refresh project learnings and latest-insights readiness first; stale reports recommend it directly. |
 | `/forgeflow-update-verify` | Verify installed version state and runtime drift after update or repair, then print ready, restart, or repair guidance that separates source/install drift from other runtime drift needing repair. |
@@ -135,7 +188,7 @@ Living project-map categories include baseline, missing-history, new hotspot, co
 
 Context packs include a compact living-map guidance block for reviewers and synthesis. It is prioritization guidance only, not a finding, runtime proof, or dependency severity model.
 
-Release-readiness blockers include a kind. `execution-environment` means the local runner could not spawn a documented check because local process spawning was denied. Run that listed command directly in the same trusted local environment used for release validation, or rerun release readiness where local process spawning is permitted. `missing-command` means a local executable or PATH prerequisite is missing and should be restored before rerunning readiness. The release-to-install preflight checks source-tree presence and ownership only; syntax, helper contract, update, health, and installed-runtime behavior are still verified by the release-check commands.
+Release-readiness blockers include a kind. `execution-environment` means the local runner could not spawn a documented check because local process spawning was denied. Run that listed command directly in the same trusted local environment used for release validation, or rerun release readiness where local process spawning is permitted. `missing-command` means a local executable or PATH prerequisite is missing and should be restored before rerunning readiness. Advisory evidence warnings are not hard blockers, but should be cleared before release notes claim performance, portability, host verification, or current failure-triage evidence. The release-to-install preflight checks source-tree presence and ownership only; syntax, helper contract, update, health, and installed-runtime behavior are still verified by the release-check commands.
 
 Use `scripts/forgeflow/test-doc-links.js --report` when release docs drift and you need an actionable Markdown report instead of only failing test lines.
 
@@ -145,15 +198,28 @@ Codex users can invoke skills directly:
 
 ```text
 $discuss
-$research automatically routes focused tasks; use --no-diverge or --diverge to override
-$forgeflow-research-divergence-advice recommend a research route, without automatic execution
-$forgeflow-research-divergence-eval preview the eight-task comparison pack
+$research
 $plan
 $consult
 $implement
 $forge-review
 $ship
 ```
+
+For an open-ended, consequential decision with several plausible approaches, opt into divergent research:
+
+```text
+/research --diverge choose a durable background-job architecture
+$research --diverge choose a durable background-job architecture
+```
+
+The three fixed frames run without project memory or access to one another. A separate Compass critic checks their candidates against normal codebase evidence, clusters them, records attractive traps and disconfirming tests, and recommends a falsification experiment. Failed lanes are retried once and remain visible if the result must degrade. The divergent route is read-only, including its converged findings; raw branch output is ephemeral. Focused research uses the automatic routing policy described below; `--no-diverge` selects normal research.
+
+Use `/forgeflow-research-divergence-eval` or `$forgeflow-research-divergence-eval` to preview the deterministic eight-task evaluation pack. Pass `--results <repository-relative-json>` to summarize captured evidence. Both modes are read-only and call no models or network services. A summary does not prove execution, human validation, general superiority, or transfer beyond the sample; claims must disclose sample size, scorer provenance, failures, and limitations.
+
+Use `/forgeflow-research-divergence-advice <task>` or `$forgeflow-research-divergence-advice` for a deterministic recommendation between `$research` and `$research --diverge`. It never invokes either workflow. Its latency and token figures are benchmark evidence, not a general quality claim.
+
+Focused `/research <task>` now uses this classifier as an overrideable default policy. `--no-diverge` forces normal research, while `--diverge` forces isolated divergent research. An unfocused `/research` invocation remains normal because it has no task text to classify. See [Research Divergence](Research-Divergence) for evaluation boundaries and current behavior.
 
 ## Context Helpers
 
@@ -210,7 +276,7 @@ scripts/forgeflow/check-context-budget.js --root .forgeflow --warn-only --json
 scripts/forgeflow/advise-context.js --root .forgeflow --record --json
 ```
 
-These helpers produce bounded context packets, compact memory summaries, file ownership packets, budget warnings, trimming recommendations, learning quality views, and trend history. Context and memory helpers reject symlinked local artifact reads/writes and include untracked files in generated review/scope context.
+These helpers produce bounded context packets, compact memory summaries, file ownership packets, budget warnings, trimming recommendations, learning quality views, and trend history. Memory summaries explain selection and suppression counts for stale/superseded, unrelated, duplicate, per-source, and size-limited records. A selected memory remains advisory: verify it against current files and tests. Context and memory helpers reject symlinked local artifact reads/writes and include untracked files in generated review/scope context. Project-memory diagnostics never read, expose, or change separate user-profile preferences.
 
 ## Implementation Notes
 

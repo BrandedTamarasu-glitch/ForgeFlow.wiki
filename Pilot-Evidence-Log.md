@@ -1,5 +1,7 @@
 # Pilot Evidence Log
 
+Shell examples run from the target project root. For `scripts/forgeflow/` commands, use the helper path from your ForgeFlow checkout, or replace that prefix with `"${CODEX_HOME:-$HOME/.codex}/forgeflow/scripts/forgeflow/"` for Codex and `"$HOME/.claude/forgeflow/scripts/forgeflow/"` for Claude Code. Run JavaScript helpers with `node` and shell helpers with `bash`. Replace `<project>` with the actual project folder name before running a placeholder example.
+
 Use this after a maintainer pilot to capture local evidence from one real branch. Keep the log local unless the project explicitly approves sharing it.
 
 ## Create The Local Folder
@@ -58,7 +60,7 @@ Do not paste raw `settings.json`, source snippets, full reviewer comments, secre
 
 ## Commands
 
-Create a local pilot evidence note:
+Create a local pilot evidence note, replacing example status values with what you actually observed:
 
 ```bash
 scripts/forgeflow/record-pilot-evidence.js \
@@ -78,7 +80,7 @@ After writing a note, the recorder refreshes `.forgeflow/<project-name>/pilot-ev
 
 The rollup explains repeat, expand, stop-and-fix, or defer decisions using setup friction, project-intelligence readiness, living project-map status, and agent-feedback signal. These are aggregate local signals only; keep raw notes private unless the project explicitly approves sharing.
 
-Record the review outcome after triage:
+First record a real outcome using the JSON example and `--input`/`--out` command in [Branch Trial](Branch-Trial). Then summarize the existing records (this command does not append an outcome):
 
 ```bash
 scripts/forgeflow/record-review-outcome.js \
