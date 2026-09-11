@@ -13,11 +13,13 @@ ForgeFlow helps turn an idea into a scoped brief, working code, an evidence-back
 3. **[User Paths](User-Paths)**: choose a workflow for the outcome you need.
 4. **[Dashboard and Ember](Dashboard)**: understand current activity, readiness, evidence, and empty states.
 
-[Why ForgeFlow](Why-Forgeflow) explains the approach. [Latest tagged release notes](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/changelogs/v4.4.0.html) describe the last tagged release; this wiki follows the current source and may include changes delivered afterward. The visual guide identifies its own source edition.
+[Why ForgeFlow](Why-Forgeflow) explains the approach. [4.6.0 release notes](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/changelogs/v4.6.0.html) describe the packaged version. This wiki follows the current source. The visual guide identifies its own source edition.
 
-## New in 4.4.0
+## New in 4.6.0
 
-[Task Evidence and Recovery](Task-Evidence) adds code-bound acceptance checks, resumable phase history, a responsive task panel, accountable memory, workflow comparison records, fleet ownership checks, and local maintenance drafts. The release also includes the refreshed workshop, Ember, visual guides, and runtime hardening delivered since 4.3.72.
+[Agent Roles](Agent-Roles) covers Builder, Guardian, Designer, Coordinator, Architect, Product Lead, and Verifier, with their phase responsibilities, host identifiers, and legacy-name mapping. CLI and dashboard messages carry explicit task context, and agent prompts include Orwell's six writing rules. History, context rebuild, cleanup and recovery fixes preserve compatibility across the rename.
+
+For the first upgrade from legacy names, follow the [source-checkout procedure](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/role-migration-upgrade.md). An old installed updater cannot apply the new preservation rules during its own update. Later releases use the newly installed helper.
 
 ## A First Useful Task
 
@@ -46,6 +48,7 @@ For a small task, start with `/quick` or `$quick`. For an uncertain direction, s
 - [User Paths](User-Paths), [Workflow Commands](Workflow-Commands), [Agent Roles](Agent-Roles)
 - [Review Routing](Review-Routing), [Research Divergence](Research-Divergence)
 - [Context Intelligence](Context-Intelligence), [Context Budget Examples](Context-Budget-Examples)
+- [Optional Obsidian Vault Memory](Vault-Memory)
 - [Implementation Notes](Implementation-Notes), [Project Learnings](Project-Learnings), [User Profile Guidance](User-Profile-Guidance)
 - [Lean Quick Path](Lean-Quick-Path), [Lean Evidence](Lean-Evidence), [Lean Portability](Lean-Portability), [Telemetry Readiness](Telemetry-Readiness)
 

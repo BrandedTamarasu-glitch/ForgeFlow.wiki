@@ -25,9 +25,9 @@ Use the notes for information the user should know after implementation:
 
 ## Ownership
 
-Specialist implementers report implementation note candidates in their outputs. Atlas serializes those candidates into `implementation-notes.md` at wave checkpoints so parallel agents do not race on one shared file. When available, Atlas uses `scripts/forgeflow/record-implementation-notes.js` to append entries from a JSON candidate list. Arbiter verifies the file during integration and may add final integration notes when needed.
+Specialist implementers report implementation note candidates in their outputs. Coordinator serializes those candidates into `implementation-notes.md` at wave checkpoints so parallel agents do not race on one shared file. When available, Coordinator uses `scripts/forgeflow/record-implementation-notes.js` to append entries from a JSON candidate list. Architect verifies the file during integration and may add final integration notes when needed.
 
-When lean guidance chooses a smaller path with a known ceiling, `/consult` and `/implement` write `.forgeflow/<project>/context/lean-decision.json`. Atlas can append the ceiling and upgrade trigger with:
+When lean guidance chooses a smaller path with a known ceiling, `/consult` and `/implement` write `.forgeflow/<project>/context/lean-decision.json`. Coordinator can append the ceiling and upgrade trigger with:
 
 ```bash
 scripts/forgeflow/record-implementation-notes.js --project-dir .forgeflow/<project-name> --lean-decision .forgeflow/<project-name>/context/lean-decision.json --json
@@ -41,7 +41,9 @@ The file is append-oriented during a run. Existing entries should not be rewritt
 
 Do not record secrets, raw settings JSON, tokens, keys, certificates, private URLs, customer names, or large source snippets. If sensitive context influenced a decision, record the decision class and point to the relevant safe documentation instead of pasting private values.
 
-`/review` may use implementation notes as context for spec drift and tradeoffs, but notes are not proof that the code is correct. `/ship` summarizes the notes for handoff and presentation; it does not dump the raw log.
+`/review` may use implementation notes as context for spec drift and tradeoffs, but notes are not proof that the code is correct. During `/ship`, curate relevant notes for the handoff using current evidence; the preparation helper does not import the historical log.
+
+Use `scripts/forgeflow/ship-prepare.sh --task <id> "Title"` with the task selected for the current objective. It verifies source and artifact freshness using the task store and separates the latest automated, manual and review evidence for each criterion. Failed, stale, missing, waived and pending outcomes remain visible. Without `--task`, current validation is explicitly missing; the helper does not infer a task from recency or search Markdown for passing results. An invalid task fails without replacing the previous summary. Historical project notes remain available as references for manual curation, and task readiness never implies reviewer approval.
 
 ## Quality Check
 
@@ -66,11 +68,11 @@ During ship prep, Forgeflow writes the checker result to `.forgeflow/<project-na
 ```markdown
 ## Decisions
 
-- 2026-05-18 | Atlas | decision | Chose Markdown as canonical notes format because it is local, diffable, and easy for agents to append.
+- 2026-05-18 | Coordinator | decision | Chose Markdown as canonical notes format because it is local, diffable, and easy for agents to append.
 
 ## Spec Gaps
 
-- 2026-05-18 | Arbiter | spec-gap | The spec did not define note ownership; Atlas serializes candidates to avoid parallel writes.
+- 2026-05-18 | Architect | spec-gap | The spec did not define note ownership; Coordinator serializes candidates to avoid parallel writes.
 
 ## Tradeoffs
 

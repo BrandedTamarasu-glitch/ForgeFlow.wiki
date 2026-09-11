@@ -1,5 +1,7 @@
 # Codex First Run
 
+**Upgrading from legacy agent names:** follow the [source-checkout migration procedure](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/role-migration-upgrade.md) before using an old installed updater. It explains how to preserve edited legacy agents and recover the previous installation.
+
 Use this when installing Forgeflow into Codex from a local checkout. The goal is to copy agents and skills into your Codex home without overwriting unrelated local config.
 
 ## Install From Checkout
@@ -41,8 +43,8 @@ Restart Codex so copied agents and skills are discovered.
 Check that the core files exist:
 
 ```bash
-test -f "${CODEX_HOME:-$HOME/.codex}/agents/smith-reviewer.toml"
-test -f "${CODEX_HOME:-$HOME/.codex}/agents/warden-reviewer.toml"
+test -f "${CODEX_HOME:-$HOME/.codex}/agents/builder-reviewer.toml"
+test -f "${CODEX_HOME:-$HOME/.codex}/agents/guardian-reviewer.toml"
 test -f "${CODEX_HOME:-$HOME/.codex}/skills/forge-review/SKILL.md"
 test -f "${CODEX_HOME:-$HOME/.codex}/skills/consult/SKILL.md"
 test -f "${CODEX_HOME:-$HOME/.codex}/skills/implement/SKILL.md"

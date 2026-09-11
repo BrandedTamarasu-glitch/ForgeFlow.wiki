@@ -39,7 +39,7 @@ Both files must use the same semver value. Keep the adapter mirrors in `.codex-p
 
 ## Command-Line Checks
 
-Start with `npm ci --ignore-scripts` and `npm test` from the repository root. This is the maintained deterministic test entry point and includes service checks beyond the helper list below. Follow [Release Gate](Release-Gate) for CI semantics and release evidence. The detailed helper commands below are useful for targeted diagnosis; they do not replace the complete runner:
+Start with `npm ci --ignore-scripts` and `npm test` locally from the repository root. This is the maintained deterministic test entry point and includes service checks beyond the helper list below. Follow [Release Gate](Release-Gate) for local validation and release evidence. GitHub Actions stays disabled; publish to GitHub only as part of an explicitly requested release. The detailed helper commands below are useful for targeted diagnosis; they do not replace the complete runner:
 
 ```bash
 node scripts/forgeflow/test-command-coverage.js
@@ -231,5 +231,5 @@ After publishing, run:
 /forgeflow-release-verify --save
 ```
 
-`/forgeflow-version` should show the latest GitHub release and installed commit. `/forgeflow-health` should pass after any required manual `settings.json` hook or statusline wiring. `/forgeflow-release-verify --save` should show local tag, changelog, release-note, source-smoke, update-smoke, installed-runtime dogfood evidence, installed-version/runtime-drift consumability evidence, and a shareable summary, then save a local comparison snapshot. Use `/forgeflow-release-verify --github` only when the session has network access; sandboxed runs may report `network-unavailable`, which is not evidence that the release or tag is missing. Use `/forgeflow-release-readiness --post-publish --save-post-publish` when you need the full readiness evidence block. Forgeflow does not auto-edit `settings.json` by design.
+`/forgeflow-version` should show the latest GitHub release and installed commit. `/forgeflow-health` should pass after any required manual `settings.json` hook or statusline wiring. `/forgeflow-release-verify --save` should show local tag, changelog, release-note, source-smoke, update-smoke, installed-runtime dogfood evidence, installed-version/runtime-drift consumability evidence, and a shareable summary, then save a local comparison snapshot. Use `/forgeflow-release-verify --github` only when the session has network access; sandboxed runs may report `network-unavailable`, which is not evidence that the release or tag is missing. Use `/forgeflow-release-readiness --post-publish --save-post-publish` when you need the full readiness evidence block. The template installer and updater can add the Ember UserPromptSubmit hook while preserving existing settings and a separate backup; other hook and status-line settings remain user-managed.
 After updating an installed runtime, run `/forgeflow-post-release-install-verify` for the read-only loop across release verification, install consumability, and downstream smoke.
