@@ -13,9 +13,19 @@ ForgeFlow helps turn an idea into a scoped brief, working code, an evidence-back
 3. **[User Paths](User-Paths)**: choose a workflow for the outcome you need.
 4. **[Dashboard and Ember](Dashboard)**: understand current activity, readiness, evidence, and empty states.
 
-[Why ForgeFlow](Why-Forgeflow) explains the approach. [4.6.1 release notes](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/changelogs/v4.6.1.html) describe the packaged version. This wiki follows the current source. The visual guide identifies its own source edition.
+[Why ForgeFlow](Why-Forgeflow) explains the approach. [4.7.0 release notes](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/changelogs/v4.7.0.html) describe the packaged version. This wiki follows the current source. The visual guide identifies its own source edition.
 
-## New in 4.6.1
+## New in 4.7.0
+
+[Review and execution](Review-And-Execution-Evolution) now preserves immutable evidence, supports bounded follow-up requests and prepares review packets through one ready-or-blocked operation. The task owner can choose relevant capability procedures on demand after recording the need, scope, prerequisites and budget. Existing authorization and exclusions still apply; comparative benefit labels remain evaluation.
+
+Use one relevant owned-PR walkthrough and focused checks for ordinary feature acceptance. Benchmarks and repeated review cohorts require a separate request. Update managed installations and restart host sessions; live discovery and broad platform benefit are separate qualification.
+
+## New in 4.6.2
+
+[Local shipping previews](Task-Evidence#local-shipping-previews) now include staged and unstaged edits and nonignored new files alongside committed changes, with one entry per path. Task validation remains tied to current evidence.
+
+## Communication guidance from 4.6.1
 
 The [communication guide](Agent-Roles#communication-with-the-user) explains the updated writing rules: audience-appropriate detail, useful progress updates, concrete examples, and clear validation limits. Exact technical details and structured output remain intact.
 
@@ -73,6 +83,7 @@ Record observed results. Missing optional evidence is not a failed installation,
 - [Release Process](Release-Process), [Release Gate](Release-Gate), [Clean Checkout Install Verification](Clean-Checkout-Install-Verification)
 - [Maintaining the Wiki](Maintaining-The-Wiki)
 - [Roadmap](Roadmap)
+- [Review and execution evolution](Review-And-Execution-Evolution)
 - [Historical 4.3.0 release brief](Forgeflow-4.3-Release-Brief)
 
 The editable source for these pages lives in [docs/wiki in the repository](https://github.com/BrandedTamarasu-glitch/ForgeFlow/tree/main/docs/wiki). The GitHub wiki is a separate published copy. Use the [documentation entry](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/docs/index.html) for a compact navigation page, or the [README](https://github.com/BrandedTamarasu-glitch/ForgeFlow/blob/main/README.md) for the project overview.

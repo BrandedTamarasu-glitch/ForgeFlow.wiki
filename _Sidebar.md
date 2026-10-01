@@ -11,6 +11,7 @@
 - [Commands](Workflow-Commands)
 - [Agents](Agent-Roles)
 - [Review Routing](Review-Routing)
+- [Review and execution](Review-And-Execution-Evolution)
 - [Context and Memory](Context-Intelligence)
 - [Research](Research-Divergence)
 
